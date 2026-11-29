@@ -5,7 +5,7 @@ Waktu kamu tanya, aku bohong. Bukan aku yang ngasih mini gift card dan coklat it
 Sebenernya... aku awalnya iseng penasaran orang ini bisa tau akun ku ha "terkejutlah aku". dan kamu mirip sama ?. Dan aku lihat kamu tu hebat.
 iya kamu hebat. Kamu bisa jalanin OSIS, KAR, EXOTIC, kelas IPA murni, semua bareng. Aku kagum. Aku bangga.
 
-Ini bukan hadiah. tapi Ini pengakuan.`;
+Ini bukan hadiah.tapi Ini pengakuan.`;
 
 function startMatrix() {
   const canvas = document.getElementById("matrixCanvas");
