@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" type="image/png" href="img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/style.css">
+  <title>Pesan Rahasia untuk Kamu 💖</title>
+</head>
+<body>
+
+  <canvas id="matrixCanvas"></canvas>
+
+  <audio class="song" loop>
+    <source src="./music/memori-terbaik.mp3">
+  </audio>
+  
+  <audio class="quote-song" loop>
+    <source src="./music/terbuang-dalam-waktu.mp3">
+  </audio>
+
+  <div class="photo-gallery" id="photoGallery">
+    <div class="story-ring">
+      <img src="./img/foto1.jpg" class="gallery-photo active">
+      <img src="./img/foto2.jpg" class="gallery-photo">
+      <img src="./img/foto3.jpg" class="gallery-photo">
+       <img src="./img/foto4.jpg" class="gallery-photo">
+        <img src="./img/foto5.jpg" class="gallery-photo">
+         <img src="./img/foto6.jpg" class="gallery-photo">
+          <img src="./img/foto7.jpg" class="gallery-photo">
+    </div>
+    <div class="gallery-nav">
+      <span class="gallery-dot active"></span>
+      <span class="gallery-dot"></span>
+      <span class="gallery-dot"></span>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="one">
+      <h1 class="one">&gt; ACCESS_GRANTED <span id="name">Kamu</span> 💖</h1>
+      <p class="two">Sistem berhasil dibobol. Ada pesan rahasia untukmu...</p>
+    </div>
+
+    <!-- KERTAS DRAGGABLE + EFEK KETIK -->
+    <div class="four">
+      <div class="paper" id="draggablePaper">
+        <div class="paper-header">
+          <span class="paper-label">// PESAN_RAHASIA.txt</span>
+          <span class="paper-dots">● ● ●</span>
+        </div>
+        <div class="paper-content">
+          <p id="typedText" class="typed-text"></p>
+          <span class="cursor">_</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERTANYAAN INTERAKTIF -->
+    <div class="five question-section">
+      <p class="question-text">Kamu merasa setiap hari cantik ga? "pikir dulu baru jawab" </p>
+      <div class="btn-group">
+        <button class="ans-btn" id="btnIya">Iya dong</button>
+        <button class="ans-btn" id="btnGa">Enggak</button>
+      </div>
+      <p id="answerResponse" class="answer-response"></p>
+    </div>
+
+    <!-- PROFIL & GOMBALAN -->
+    <div class="six">
+      <img src="./img/ayang.png" class="profile-picture" id="imagePath" />
+      <!-- SVG Topi -->
+      <svg class="hat" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 10 L80 80 A 30 10 0 0 1 20 80 Z" fill="#ff69b4" />
+        <circle cx="50" cy="15" r="10" fill="#7dd175" />
+        <polygon points="50,30 55,45 70,45 58,55 63,70 50,60 37,70 42,55 30,45 45,45" fill="#fff" />
+      </svg>
+      <div class="wish">
+        <h3 class="wish-hbd">KAMU HEBAT!</h3>
+        <h5 class="wish-text">
+          "Kamu cewek mandiri, pintar, kalem, cantik, imut, mini... <br>
+          Pendek lucu kayak nya kalo di culik di gendong gampang wkwk 💖"
+        </h5>
+      </div>
+    </div>
+
+    <div class="seven">
+      <div class="ballons">
+        <!-- SVG Balon 1 -->
+        <svg viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="50" rx="40" ry="50" fill="#ff1493"/><path d="M50 100 L45 110 L55 110 Z" fill="#ff1493"/><path d="M50 110 Q 60 130 50 150" stroke="#fff" fill="none" stroke-width="2"/></svg>
+        <!-- SVG Balon 2 -->
+        <svg viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="50" rx="40" ry="50" fill="#349d8b"/><path d="M50 100 L45 110 L55 110 Z" fill="#349d8b"/><path d="M50 110 Q 40 130 50 150" stroke="#fff" fill="none" stroke-width="2"/></svg>
+        <!-- SVG Balon 3 -->
+        <svg viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="50" rx="40" ry="50" fill="#ffc0cb"/><path d="M50 100 L45 110 L55 110 Z" fill="#ffc0cb"/><path d="M50 110 Q 60 130 50 150" stroke="#fff" fill="none" stroke-width="2"/></svg>
+        <!-- Ulangi SVG di atas beberapa kali untuk memenuhi layar -->
+      </div>
+    </div>
+
+    <!-- QUOTE FILM & TEBAK KATA -->
+    <div class="nine">
+      <p class="final-quote" id="quotePart1">"Kalo di ulang 1000 kali pun..."</p>
+      <p class="final-quote" id="finalQuoteFull" style="display:none; color: #ff1493; font-weight: bold;">"...aku akan tetap milih kamu."</p>
+      
+      <div class="quiz-container" id="quizBox">
+        <p class="quiz-text">Lengkapi kalimatnya:</p>
+        <input type="text" id="guessInput" placeholder="Ketik jawabanmu di sini...">
+        <button id="guessBtn">Cek Jawaban</button>
+      </div>
+
+      <p class="quote-source" id="quoteSource" style="display:none;">— Sore: Istri dari Masa Depan</p>
+            <p class="final-message" id="finalMessage" style="display:none;">Kamu tau aku siapakan? 💖</p>
+
+      <!-- KERTAS BARU UNTUK PESAN AKHIR -->
+      <div class="paper final-paper" id="finalDraggablePaper" style="display:none; margin-top: 20px;">
+        <div class="paper-header">
+          <span class="paper-label">// CATATAN_PENUTUP.txt</span>
+          <span class="paper-dots">● ● ●</span>
+        </div>
+        <div class="paper-content">
+          <p id="finalTypedText" class="typed-text"></p>
+          <span class="cursor">_</span>
+        </div>
+      </div>
+
+    </div> <!-- penutup div nine -->
+    </div>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/Draggable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="./scripts/birthday.js"></script>
+</body>
+</html>
