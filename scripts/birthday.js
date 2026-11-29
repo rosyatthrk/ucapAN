@@ -224,13 +224,18 @@ const animationTimeline = () => {
               udah ya nanti aku tambah suka/cinta wes ya bay makasih sudah mau meluangkan waktu thanks yaaaaaaaaaaaaaaa oiya 
               aku buat ini bukan untuk apa apa
 
-              Tapi lewat kertas ini, aku mau bilang: Kamu harus semangat terus ya, Kak Hacker. Berjuang buat masa depanmu, buat orang tuamu, dan buat keluargamu.
+              Tapi lewat kertas ini, aku mau bilang: saat ini kamu udah lewatin setengah dari proses AGIT dari TKA, asas semester 1, SENAM DRAMA kamu hebat fir tinggal beberapa langkah lagi kamu lulus
+              SENAM mu sih wow ya keren AMPUNN banget dah kalo kata gua asik gua ga tuh. besok kalo dah lulus jangan lupa ya sama smada (aku gpp kalo mau dilupain) jangan lupa sama temen-temen mu 
+              jangan kangen sama smada (bukan gw) yaaa jangan takut mencoba ya. dan aku salut sama kamu diantara main mu sama orang-orang non-muslim, ga pakai krudung kamu tetap pakai 
+              menandakan kamu orangnya menjaga banget aurat mu pertahanin ya kamu lebih cantik kalo krudungan kok yakin A1 #wanitaidaman 
+              
+              dan Kamu harus semangat terus ya, Kak Hacker. Berjuang buat masa depanmu, buat orang tuamu, dan buat keluargamu.
                Kejar karir impianmu. Doakan usahamu, usahakan doamu. Banyak kok orang baik di sekitarmu.
 
                Oh iya, sering-sering live TikTok ya! Nanti kalau aku masuk pakai akun fake, jangan disapa ya.
                 Cukup panggil aku "Hacker" aja, itu nama samaranku. Dan jangan lupa, sering-sering up story juga. 💖
 
-            Selamat, ini adalah akhir dari kejutan kecil ini. Semoga kamu suka ya!`;
+            Selamat, ini adalah ujung akhir dari kejutan kecil ini. Semoga kamu suka ya! (sama hadiahnyaa)`;
 
             typeWriter(document.getElementById("finalTypedText"), pesanPanjang, 50);
           }
