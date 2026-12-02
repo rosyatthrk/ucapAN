@@ -6,6 +6,7 @@
   <link rel="shortcut icon" type="image/png" href="img/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- TAMBAHAN FONT CAVEAT UNTUK EFEK PENSIL -->
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Poppins:ital,wght@0,300;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles/style.css">
   <title>Pesan Rahasia untuk Kamu 💖</title>
@@ -14,10 +15,12 @@
 
   <canvas id="matrixCanvas"></canvas>
 
+  <!-- LAGU UTAMA -->
   <audio class="song" loop>
     <source src="./music/memori-terbaik.mp3">
   </audio>
   
+  <!-- LAGU QUOTE -->
   <audio class="quote-song" loop>
     <source src="./music/terbuang-dalam-waktu.mp3">
   </audio>
@@ -50,6 +53,7 @@
       <p class="two">Sistem berhasil dibobol. Ada pesan rahasia untukmu...</p>
     </div>
 
+    <!-- KERTAS 1 -->
     <div class="four">
       <div class="paper" id="draggablePaper">
         <div class="paper-header">
@@ -63,6 +67,7 @@
       </div>
     </div>
 
+    <!-- PERTANYAAN -->
     <div class="five question-section">
       <p class="question-text">Kamu merasa setiap hari cantik ga? "pikir dulu baru jawab"</p>
       <div class="btn-group">
@@ -72,6 +77,7 @@
       <p id="answerResponse" class="answer-response"></p>
     </div>
 
+    <!-- PROFIL -->
     <div class="six">
       <img src="./img/ayang.png" class="profile-picture" id="imagePath" />
       <svg class="hat" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -88,6 +94,7 @@
       </div>
     </div>
 
+    <!-- BALON -->
     <div class="seven">
       <div class="ballons">
         <svg viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="50" rx="40" ry="50" fill="#ff1493"/><path d="M50 100 L45 110 L55 110 Z" fill="#ff1493"/><path d="M50 110 Q 60 130 50 150" stroke="#fff" fill="none" stroke-width="2"/></svg>
@@ -96,6 +103,7 @@
       </div>
     </div>
 
+    <!-- QUOTE & QUIZ -->
     <div class="nine">
       <p class="final-quote" id="quotePart1">"Kalo di ulang 1000 kali pun..."</p>
       <p class="final-quote" id="finalQuoteFull" style="display:none; color: #ff1493; font-weight: bold;">"...aku akan tetap milih kamu."</p>
@@ -109,7 +117,7 @@
       <p class="quote-source" id="quoteSource" style="display:none;">— Sore: Istri dari Masa Depan</p>
       <p class="final-message" id="finalMessage" style="display:none;">Kamu tau aku siapakan? 💖</p>
 
-      <!-- KERTAS BARU UNTUK PESAN AKHIR -->
+      <!-- KERTAS PANJANG -->
       <div class="paper final-paper" id="finalDraggablePaper" style="display:none; margin-top: 20px;">
         <div class="paper-header">
           <span class="paper-label">// CATATAN_PENUTUP.txt</span>
@@ -120,7 +128,7 @@
         </div>
       </div>
 
-      <!-- TOMBOL MY HEART (Pindah ke Fase 2) -->
+      <!-- TOMBOL MY HEART -->
       <button id="btnMyHeart" style="display:none; margin-top: 20px; padding: 15px 30px; background: #ff1493; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; box-shadow: 0 0 15px #ff1493; z-index: 10000; position: relative;">
         💖 My Heart 💖
       </button>
@@ -133,7 +141,7 @@
   <!-- ========================================= -->
   <div id="pageGunung" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; z-index:999999; background:#000; overflow:hidden;">
     
-    <!-- Background Gunung (Ganti src dengan video/gambar gunung) -->
+    <!-- Background Gunung -->
     <video autoplay loop muted playsinline id="bgGunung" style="position:absolute; top:50%; left:50%; min-width:100%; min-height:100%; transform:translate(-50%, -50%); opacity:0.6; z-index:0;">
       <source src="./img/gunung.mp4" type="video/mp4">
     </video>
@@ -146,7 +154,7 @@
       <div id="pencilIcon" style="position:absolute; font-size:2rem; display:none; transition: 0.1s;">✏️</div>
     </div>
 
-    <!-- Tombol Lanjut ke Fase 3 -->
+    <!-- Tombol Lanjut -->
     <button id="btnLanjutFase3" style="display:none; position:absolute; bottom:40px; left:50%; transform:translateX(-50%); padding:15px 40px; background:#ff69b4; color:white; border:none; border-radius:30px; font-weight:bold; font-size:1.2rem; cursor:pointer; z-index:20; box-shadow:0 0 20px #ff69b4;">
       Lanjut ➡️
     </button>
