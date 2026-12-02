@@ -165,4 +165,12 @@ button:hover { background: #ff69b4; color: #000; }
   vertical-align: middle;
   margin-left: 2px;
 }
+
+/* Animasi Kertas Panjang agar bisa di-scroll */
+.final-paper .paper-content::-webkit-scrollbar {
+  width: 6px;
+}
+.final-paper .paper-content::-webkit-scrollbar-thumb {
+  background: #ff69b4;
+  border-radius: 3px;
 }
