@@ -73,7 +73,7 @@ window.addEventListener("load", () => {
 });
 
 const animationTimeline = () => {
-  // 1. LOGIKA DRAGGABLE (GESER KERTAS)
+  // 1. LOGIKA DRAGGABLE (GESER KERTAS AWAL)
   Draggable.create("#draggablePaper", {
     type: "x,y",
     bounds: "body",
@@ -218,30 +218,35 @@ Selamat, ini adalah ujung akhir dari kejutan kecil ini. Semoga kamu suka ya! (sa
       // Tampilkan halaman gunung
       document.getElementById("pageGunung").style.display = "block";
       
-      // Ganti lagu (Matikan lagu quote, nyalakan lagu gunung)
-      const laguQuote = document.querySelector(".quote-song");
-      if (laguQuote) laguQuote.pause(); 
-      
-      const laguGunung = new Audio("./music/lagu-gunung.mp3"); // SIAPKAN FILE INI
+      // ==========================================
+      // LOGIKA LAGU GANTI DI SINI
+      // ==========================================
+      const semuaAudio = document.querySelectorAll("audio");
+      semuaAudio.forEach(audio => audio.pause());
+
+      const laguGunung = new Audio("./music/lagu-gunung.mp3"); 
       laguGunung.loop = true;
-      laguGunung.volume = 0.6;
-      laguGunung.play().catch(()=>{});
+      laguGunung.volume = 0.6; 
+      laguGunung.play().catch((err) => {
+          console.log("Gagal muter lagu gunung, pastikan file ada dan nama benar.", err);
+      });
 
       // Mulai efek menulis pensil
       mulaiNulisPensil();
     }, 500);
   });
 
-  // FUNGSI EFEK MENULIS PENGGANTI TYPEWRITER (DENGAN IKON PENSIL)
+  // FUNGSI EFEK MENULIS DI KERTAS KUSUT
   function mulaiNulisPensil() {
-    const teks = `Tulisan ini muncul perlahan,
-seperti tetesan tinta yang mengering.
+    const teks = `Hai, ini pesan rahasia di kertas kusut.
 
-Di bawah langit dan gunung yang gagah,
-aku menitipkan doa untukmu.
+Terkadang, hal-hal yang paling berharga justru ditemukan dari sisa-sisa yang terlihat hancur.
 
-Terus melangkah, Kak Hacker.
-Sampai jumpa di puncak tertinggi. 🏔️`;
+Terima kasih sudah berjuang sejauh ini, Kak Hacker.
+
+Aku selalu mendoakan yang terbaik untukmu, di manapun kamu berada.
+
+Sampai jumpa di puncak tertinggi! 🏔️✨`;
     
     const element = document.getElementById("textPensil");
     const pencil = document.getElementById("pencilIcon");
@@ -254,7 +259,6 @@ Sampai jumpa di puncak tertinggi. 🏔️`;
       if (i < teks.length) {
         element.innerHTML += teks.charAt(i) === "\n" ? "<br>" : teks.charAt(i);
         
-        // Pindahkan posisi pensil mengikuti ujung teks
         const textWidth = element.offsetWidth;
         const textHeight = element.offsetHeight;
         pencil.style.left = (textWidth > 450 ? 450 : textWidth) + "px";
@@ -277,7 +281,6 @@ Sampai jumpa di puncak tertinggi. 🏔️`;
       
       document.getElementById("pageHackerEnd").style.display = "flex";
       
-      // Hentikan semua lagu yang sedang jalan
       const audios = document.querySelectorAll("audio");
       audios.forEach(a => a.pause());
     }});
