@@ -72,7 +72,7 @@ window.addEventListener("load", () => {
   });
 });
 
-// FUNGSI NULIS DI KERTAS KUSUT (DIPANGGIL NANTI)
+// FUNGSI NULIS PENSIL (DIPANGGIL SAAT MASUK GUNUNG)
 function mulaiNulisPensil() {
   const teks = `Hai, ini pesan rahasia di kertas kusut.
 
@@ -104,6 +104,7 @@ Sampai jumpa di puncak tertinggi! 🏔️✨`;
       setTimeout(nulis, 60);
     } else {
       pencil.style.display = "none"; 
+      // LANGSUNG MUNCULKAN TOMBOL KELUAR SETELAH SELESAI NULIS
       document.getElementById("btnLanjutFase3").style.display = "block";
     }
   }
@@ -134,7 +135,6 @@ const animationTimeline = () => {
     .from(".question-section", 0.7, { opacity: 0, y: 30 })
     .add(() => { tl.pause(); });
 
-  // TOMBOL PERTANYAAN
   document.getElementById("btnIya").addEventListener("click", () => {
     document.getElementById("answerResponse").innerHTML = "Emang sih, dari dulu juga cantik kok 😍✨";
     setTimeout(() => { gsap.to(".question-section", { opacity: 0, y: -20, onComplete: () => tl.resume() }); }, 2500);
@@ -145,7 +145,6 @@ const animationTimeline = () => {
     setTimeout(() => { gsap.to(".question-section", { opacity: 0, y: -20, onComplete: () => tl.resume() }); }, 3500);
   });
 
-  // ANIMASI PROFIL & QUOTE
   tl.from(".six", 1, { opacity: 0, scale: 0.5 }, "+=1")
     .from(".hat", 0.8, { y: -100, opacity: 0, ease: "bounce.out" })
     .staggerFrom(".wish-hbd span", 0.5, { opacity: 0, scale: 0, rotation: 180 }, 0.05)
@@ -159,7 +158,6 @@ const animationTimeline = () => {
       tl.pause(); 
     }, "+=3"); 
 
-  // QUIZ & KERTAS PANJANG
   document.getElementById("guessBtn").addEventListener("click", () => {
     const val = document.getElementById("guessInput").value.toLowerCase().trim();
     const correctAnswers = ["milih kamu", "memilih kamu", "kamu", "tetap milih kamu"];
@@ -217,13 +215,13 @@ Oh iya, sering-sering live TikTok ya! Nanti kalau aku masuk pakai akun fake, jan
 
 Selamat, ini adalah ujung akhir dari kejutan kecil ini. Semoga kamu suka ya! (sama hadiahnyaa)`;
 
-            // Setelah selesai ngetik pesan panjang, munculkan tombol My Heart
-            typeWriter(document.getElementById("finalTypedText"), pesanPanjang, 30, () => {
+            // SETELAH SELESAI DIKETIK, LANGSUNG MUNCULKAN TOMBOL "MY HEART"
+            typeWriter(document.getElementById("finalTypedText"), pesanPanjang, 20, () => {
               document.getElementById("btnMyHeart").style.display = "inline-block";
             });
           }
         });
-      }, 5000);
+      }, 3000);
 
     } else {
       Swal.fire({ 
@@ -232,7 +230,7 @@ Selamat, ini adalah ujung akhir dari kejutan kecil ini. Semoga kamu suka ya! (sa
     }
   });
 
-  // TOMBOL MY HEART (BARU MUNCUL SETELAH KERTAS PANJANG SELESAI)
+  // TOMBOL MY HEART (PINDAH KE GUNUNG)
   document.getElementById("btnMyHeart").addEventListener("click", () => {
     gsap.to("#finalDraggablePaper", { opacity: 0, duration: 0.5 });
     gsap.to("#btnMyHeart", { opacity: 0, duration: 0.5 });
@@ -244,34 +242,16 @@ Selamat, ini adalah ujung akhir dari kejutan kecil ini. Semoga kamu suka ya! (sa
       // BUKA HALAMAN GUNUNG
       document.getElementById("pageGunung").style.display = "block";
       
-      // MATIKAN SEMUA LAGU LAMA
-      const semuaAudio = document.querySelectorAll("audio");
-      semuaAudio.forEach(audio => audio.pause());
-
-      // NYALAKAN LAGU GUNUNG (Pastikan file ada)
-      const laguGunung = new Audio("./music/lagu-gunung.mp3"); 
-      laguGunung.loop = true;
-      laguGunung.volume = 0.6; 
-      laguGunung.play().catch(()=>{});
-
-      // MULAI NULIS PAKAI PENSIL
+      // LAGU TETAP SAMA (TIDAK DIGANTI) - Sesuai permintaanmu
+      // Kita tidak memanggil audio baru, lagu quote akan terus berputar.
+      
+      // MULAI NULIS PENSIL
       mulaiNulisPensil();
     }, 500);
   });
 
-  // TOMBOL LANJUT DARI GUNUNG KE HALAMAN AKHIR
+  // TOMBOL LANJUT (KELUAR DARI WEB)
   document.getElementById("btnLanjutFase3").addEventListener("click", () => {
-    gsap.to("#pageGunung", { opacity: 0, duration: 1, onComplete: () => {
-      document.getElementById("pageGunung").style.display = "none";
-      document.getElementById("pageHackerEnd").style.display = "flex";
-      
-      const audios = document.querySelectorAll("audio");
-      audios.forEach(a => a.pause());
-    }});
-  });
-
-  // TOMBOL KELUAR WEB
-  document.getElementById("btnAkhir").addEventListener("click", () => {
     Swal.fire({
       title: "Sampai Jumpa!",
       text: "Terima kasih sudah membaca semua pesan ini. Jangan lupa senyum hari ini ya! 💖",
