@@ -1,11 +1,10 @@
 * { box-sizing: border-box; }
-
 body {
   font-family: "Poppins", sans-serif;
   margin: 0; background-color: #0a0a0a; color: #ff69b4; overflow: hidden;
 }
 
-/* Efek Grid & Glow Hacker */
+/* Efek Grid & Glow */
 body::before {
   content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
   background-image: linear-gradient(rgba(255, 105, 180, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 105, 180, 0.1) 1px, transparent 1px);
@@ -30,37 +29,36 @@ input, button { margin-bottom: 10px; padding: 10px; border-radius: 5px; backgrou
 button { cursor: pointer; font-weight: bold; transition: 0.3s; }
 button:hover { background: #ff69b4; color: #000; }
 
-/* --- BIRTHDAY PAGE (HALAMAN CERITA) --- */
+/* --- BIRTHDAY PAGE --- */
 .song, .quote-song, .login-song { visibility: hidden; }
 .container { height: 100vh; margin: 0 auto; overflow: hidden; position: relative; text-align: center; visibility: hidden; width: 100vw; }
 .container > div { left: 0; right: 0; top: 20vh; position: absolute; }
 .one { font-size: 3rem; }
 .two { font-size: 1.2rem; font-weight: lighter; }
 
-/* KERTAS AWAL */
-.four { z-index: 99; pointer-events: none; }
+/* KERTAS DRAGGABLE */
+.four { z-index: 99; } /* Bikin kertas paling depan */
 .four .paper {
   width: 90%; max-width: 600px; min-height: 300px; margin: 0 auto;
   background: #0d0d0d; border: 2px solid #ff69b4; border-radius: 12px;
   box-shadow: 0 0 20px rgba(255,105,180,0.5); font-family: 'Courier New', monospace;
-  cursor: grab; pointer-events: auto;
+  cursor: grab; /* Menandakan bisa digeser */
 }
 .four .paper:active { cursor: grabbing; }
 .paper-header { display: flex; justify-content: space-between; padding: 8px 16px; background: rgba(255,105,180,0.15); border-bottom: 1px solid #ff69b4; font-size: 0.85rem; }
 .paper-content { padding: 20px 25px; text-align: left; }
 .typed-text { font-size: 1rem; line-height: 1.8; color: #ffb6c1; white-space: pre-wrap; }
-.cursor { display: inline-block; animation: blink 1s infinite; }
 
-/* PERTANYAAN INTERAKTIF */
-.question-section { top: 25vh; z-index: 999 !important; position: absolute; width: 100%; }
+/* PERTANYAAN */
+.question-section { top: 25vh; }
 .question-text { font-size: 2rem; color: #fff; text-shadow: 0 0 10px #ff69b4; }
 .btn-group { display: flex; justify-content: center; gap: 20px; margin-top: 20px; }
-.ans-btn { padding: 10px 20px; font-size: 1.2rem; border: 2px solid #ff69b4; background: transparent; color: #ff69b4; pointer-events: auto; cursor: pointer; position: relative; z-index: 1000; }
+.ans-btn { padding: 10px 20px; font-size: 1.2rem; border: 2px solid #ff69b4; background: transparent; color: #ff69b4; }
 .ans-btn:hover { background: #ff69b4; color: #000; }
 .answer-response { font-size: 1.5rem; margin-top: 30px; font-style: italic; color: #ffb6c1; }
 
-/* PROFIL & GOMBALAN */
-.six { position: relative; top: -10vh; z-index: 1; pointer-events: none; }
+/* PROFIL */
+.six { position: relative; top: -10vh; z-index: 1; }
 .six img { height: 300px; border-radius: 14px; border: 3px solid #ff69b4; box-shadow: 0 0 20px rgba(255,105,180,0.8); }
 .six .hat { position: absolute; left: 50%; transform: translateX(-50%) rotate(14deg); top: -50px; width: 80px; }
 .wish-hbd { font-size: 2.5em; margin: 0; text-transform: uppercase; }
@@ -73,25 +71,23 @@ button:hover { background: #ff69b4; color: #000; }
 .ballons svg:nth-child(3) { left: 30%; bottom: 0; animation: float 6s infinite alternate; }
 @keyframes float { from { transform: translateY(0); } to { transform: translateY(-50px); } }
 
-/* PENUTUP, QUIZ & KERTAS PANJANG */
-.nine { opacity: 0; visibility: hidden; pointer-events: none; z-index: 9999 !important; }
+/* Sembunyikan bagian akhir dan kuis di awal */
+.nine {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none; /* Biar nggak bisa diklik saat masih tersembunyi */
+}
+/* PENUTUP & QUIZ */
 .nine p { font-size: 1.5rem; }
 .final-quote { font-size: 1.8rem; font-style: italic; color: #ffb6c1; text-shadow: 0 0 10px rgba(255,105,180,0.8); }
-.quiz-container { background: rgba(0,0,0,0.8); border: 1px solid #ff69b4; padding: 20px; border-radius: 10px; display: inline-block; margin: 20px; pointer-events: auto; position: relative; z-index: 10000; }
+.quiz-container { background: rgba(0,0,0,0.8); border: 1px solid #ff69b4; padding: 20px; border-radius: 10px; display: inline-block; margin: 20px; }
 .quiz-text { margin-bottom: 10px; font-size: 1rem; }
 #guessInput { width: 250px; font-size: 1rem; }
 #guessBtn { margin-top: 10px; }
 .quote-source { font-size: 1rem; opacity: 0.8; }
 .final-message { font-size: 2rem; font-weight: bold; color: #ff1493; text-shadow: 0 0 15px #ff69b4; }
 
-/* KERTAS PANJANG */
-.final-paper {
-  width: 90%; max-width: 800px; min-height: 400px; margin: 20px auto;
-  box-shadow: 0 0 30px rgba(255, 105, 180, 0.8); 
-  z-index: 10000; pointer-events: auto; position: relative;
-}
-
-/* GALERI FOTO (INSTAGRAM STORY) */
+/* GALERI FOTO (Samping) */
 .photo-gallery { position: fixed; right: 20px; top: 20px; z-index: 100; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
 .story-ring { width: 80px; height: 80px; border-radius: 50%; padding: 3px; background: conic-gradient(#ff69b4, #ff1493, #ffb6c1, #ff69b4); display: flex; align-items: center; justify-content: center; }
 .gallery-photo { width: 74px; height: 74px; border-radius: 50%; object-fit: cover; border: 2px solid #0a0a0a; display: none; }
@@ -100,28 +96,61 @@ button:hover { background: #ff69b4; color: #000; }
 .gallery-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,105,180,0.3); }
 .gallery-dot.active { background: #ff69b4; box-shadow: 0 0 5px #ff69b4; }
 
-/* EFEK KURSOR PENSIL (UNTUK HALAMAN GUNUNG) */
-.pencil-cursor { display: inline-block; width: 3px; height: 20px; background-color: #333; animation: blink 0.8s infinite; vertical-align: middle; margin-left: 2px; }
+/* 1. Pastikan bagian pertanyaan ada di paling depan dan bisa diklik */
+.question-section {
+  z-index: 999 !important; /* Bikin tombol ada di atas kertas */
+  position: absolute;
+  width: 100%;
+}
 
-/* SCROLLBAR KERTAS PANJANG */
-.final-paper .paper-content::-webkit-scrollbar { width: 6px; }
-.final-paper .paper-content::-webkit-scrollbar-thumb { background: #ff69b4; border-radius: 3px; }
+/* 2. Beri tahu browser kalau kertas yang sudah pudar jangan menghalangi klik */
+.four {
+  pointer-events: none; /* Kertas nggak bisa diklik (kecuali saat awal) */
+}
 
-/* RESPONSIVE UNTUK HP */
-@media screen and (max-width: 500px) {
-  .one { font-size: 2rem; }
-  .three { font-size: 1.8rem; }
-  .four .paper { width: 95%; }
-  .typed-text { font-size: 0.85rem; }
-  .question-text { font-size: 1.5rem; }
-  .six img { height: 250px; }
-  .wish-hbd { font-size: 1.8em; }
-  .wish h5 { font-size: 0.9rem; }
-  .final-quote { font-size: 1.2rem; }
-  .final-message { font-size: 1.4rem; }
-  .nine p { font-size: 1.1rem; }
-  .quiz-container { width: 90%; padding: 10px; }
-  #guessInput { width: 100%; }
-  .story-ring { width: 60px; height: 60px; }
-  .gallery-photo { width: 54px; height: 54px; }
+/* 3. Tapi saat awal, kertas harus bisa digeser (draggable) */
+.four .paper {
+  pointer-events: auto;
+}
+
+/* 4. Pastikan tombolnya beneran bisa diklik */
+.ans-btn {
+  pointer-events: auto;
+  cursor: pointer;
+  position: relative;
+  z-index: 1000;
+}
+
+/* Pastikan bagian akhir (kuis) ada di paling depan dan bisa diklik */
+.nine {
+  z-index: 9999 !important; 
+  pointer-events: auto !important;
+}
+
+/* Saat elemen profil dan kertas sudah nggak dipakai, matikan klik-nya */
+.six, .four {
+  pointer-events: none;
+}
+
+/* Kertas tetap bisa digeser di awal */
+.four .paper {
+  pointer-events: auto;
+}
+
+/* Pastikan input dan tombol kuis benar-benar bisa diklik */
+#guessInput, #guessBtn, #quizBox {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 10000;
+}
+
+.final-paper {
+  width: 90%;
+  max-width: 800px; /* Lebih lebar dari kertas awal */
+  min-height: 400px; /* Lebih tinggi untuk teks panjang */
+  margin: 20px auto;
+  box-shadow: 0 0 30px rgba(255, 105, 180, 0.8); /* Glow lebih terang */
+  z-index: 10000; /* Pastikan ada di paling depan */
+  pointer-events: auto; /* Bisa di-geser */
+  position: relative;
 }
