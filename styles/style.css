@@ -155,7 +155,11 @@ button:hover { background: #ff69b4; color: #000; }
   position: relative;
 
 
-  /* Kursor Pensil */
+/* ========================================= */
+/* TAMBAHAN UNTUK KERTAS PANJANG & KERTAS KUSUT */
+/* ========================================= */
+
+/* Kursor Pensil */
 .pencil-cursor {
   display: inline-block;
   width: 3px;
@@ -173,4 +177,98 @@ button:hover { background: #ff69b4; color: #000; }
 .final-paper .paper-content::-webkit-scrollbar-thumb {
   background: #ff69b4;
   border-radius: 3px;
+}
+
+/* --- STYLE UNTUK HALAMAN GUNUNG --- */
+#pageGunung {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: 999999;
+  background-color: #000;
+  overflow: hidden;
+}
+
+/* Kertas Kusut */
+#kusutPaper {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(-2deg);
+  width: 90%; max-width: 600px;
+  min-height: 400px;
+  background-color: #e8dcc4;
+  /* Efek noda coklat di kertas */
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(139,69,19,0.3) 0%, transparent 15%), 
+    radial-gradient(circle at 80% 70%, rgba(139,69,19,0.2) 0%, transparent 20%);
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.5), 10px 15px 30px rgba(0,0,0,0.8);
+  border-radius: 5px;
+  z-index: 10;
+  padding: 40px;
+}
+
+/* Teks Pensil di Kertas Kusut */
+#textPensil {
+  font-family: 'Caveat', cursive;
+  font-size: 1.8rem;
+  color: #2c2c2c;
+  line-height: 2.2rem;
+  margin: 0;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+  white-space: pre-wrap;
+}
+
+/* Ikon Pensil */
+#pencilIcon {
+  position: absolute;
+  font-size: 2rem;
+  display: none;
+  transition: 0.1s;
+  z-index: 20;
+}
+
+/* Tombol Lanjut di Halaman Gunung */
+#btnLanjutFase3 {
+  display: none;
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 15px 40px;
+  background: #ff69b4;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: 0 0 20px #ff69b4;
+  transition: 0.3s;
+}
+#btnLanjutFase3:hover {
+  background: #ff1493;
+  transform: translateX(-50%) scale(1.05);
+}
+
+/* Tombol My Heart di Kertas Panjang */
+#btnMyHeart {
+  display: none;
+  margin-top: 20px;
+  padding: 15px 30px;
+  background: #ff1493;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1rem;
+  box-shadow: 0 0 15px #ff1493;
+  z-index: 10000;
+  position: relative;
+  transition: 0.3s;
+}
+#btnMyHeart:hover {
+  background: #ff69b4;
+  transform: scale(1.05);
 }
