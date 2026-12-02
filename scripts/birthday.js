@@ -289,16 +289,50 @@ Sampai jumpa di puncak tertinggi! 🏔️✨`;
   // 9. LOGIKA TOMBOL TERAKHIR (KELUAR WEB)
   document.getElementById("btnAkhir").addEventListener("click", () => {
     Swal.fire({
-      title: "Sampai Jumpa!",
-      text: "Terima kasih sudah membaca semua pesan ini. Jangan lupa senyum hari ini ya! 💖",
-      icon: "success",
-      confirmButtonText: "Tutup",
-      background: "#0a0a0a",
-      color: "#ff69b4",
-      confirmButtonColor: "#ff69b4"
+      // ... isi swal ...
     }).then(() => {
       window.location.href = "about:blank"; 
     });
   });
 
-}; // <--- KURUNG KURAWAL PENUTUP ANIMASI TIMELINE
+}; // <--- INI KURUNG KURAWAL PENUTUP ANIMASI TIMELINE (PASTIKAN ADA)
+
+// ==========================================
+// FUNGSI EFEK MENULIS DI KERTAS KUSUT (PINDAHKAN KE LUAR)
+// ==========================================
+function mulaiNulisPensil() {
+  const teks = `Hai, ini pesan rahasia di kertas kusut.
+
+Terkadang, hal-hal yang paling berharga justru ditemukan dari sisa-sisa yang terlihat hancur.
+
+Terima kasih sudah berjuang sejauh ini, Kak Hacker.
+
+Aku selalu mendoakan yang terbaik untukmu, di manapun kamu berada.
+
+Sampai jumpa di puncak tertinggi! 🏔️✨`;
+  
+  const element = document.getElementById("textPensil");
+  const pencil = document.getElementById("pencilIcon");
+  let i = 0;
+  
+  element.innerHTML = "";
+  pencil.style.display = "block"; 
+
+  function nulis() {
+    if (i < teks.length) {
+      element.innerHTML += teks.charAt(i) === "\n" ? "<br>" : teks.charAt(i);
+      
+      const textWidth = element.offsetWidth;
+      const textHeight = element.offsetHeight;
+      pencil.style.left = (textWidth > 450 ? 450 : textWidth) + "px";
+      pencil.style.top = (textHeight - 20) + "px";
+
+      i++;
+      setTimeout(nulis, 60);
+    } else {
+      pencil.style.display = "none"; 
+      document.getElementById("btnLanjutFase3").style.display = "block";
+    }
+  }
+  nulis();
+}
