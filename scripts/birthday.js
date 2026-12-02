@@ -72,9 +72,7 @@ window.addEventListener("load", () => {
   });
 });
 
-// ==========================================
-// FUNGSI EFEK MENULIS DI KERTAS KUSUT (DI LUAR ANIMASI UTAMA)
-// ==========================================
+// FUNGSI NULIS DI KERTAS KUSUT (DIPANGGIL NANTI)
 function mulaiNulisPensil() {
   const teks = `Hai, ini pesan rahasia di kertas kusut.
 
@@ -112,9 +110,6 @@ Sampai jumpa di puncak tertinggi! 🏔️✨`;
   nulis();
 }
 
-// ==========================================
-// ANIMASI UTAMA
-// ==========================================
 const animationTimeline = () => {
   Draggable.create("#draggablePaper", {
     type: "x,y", bounds: "body", edgeResistance: 0.65, inertia: true
@@ -139,7 +134,7 @@ const animationTimeline = () => {
     .from(".question-section", 0.7, { opacity: 0, y: 30 })
     .add(() => { tl.pause(); });
 
-  // LOGIKA TOMBOL PERTANYAAN
+  // TOMBOL PERTANYAAN
   document.getElementById("btnIya").addEventListener("click", () => {
     document.getElementById("answerResponse").innerHTML = "Emang sih, dari dulu juga cantik kok 😍✨";
     setTimeout(() => { gsap.to(".question-section", { opacity: 0, y: -20, onComplete: () => tl.resume() }); }, 2500);
@@ -150,7 +145,7 @@ const animationTimeline = () => {
     setTimeout(() => { gsap.to(".question-section", { opacity: 0, y: -20, onComplete: () => tl.resume() }); }, 3500);
   });
 
-  // LANJUTAN ANIMASI
+  // ANIMASI PROFIL & QUOTE
   tl.from(".six", 1, { opacity: 0, scale: 0.5 }, "+=1")
     .from(".hat", 0.8, { y: -100, opacity: 0, ease: "bounce.out" })
     .staggerFrom(".wish-hbd span", 0.5, { opacity: 0, scale: 0, rotation: 180 }, 0.05)
@@ -164,7 +159,7 @@ const animationTimeline = () => {
       tl.pause(); 
     }, "+=3"); 
 
-  // LOGIKA QUIZ
+  // QUIZ & KERTAS PANJANG
   document.getElementById("guessBtn").addEventListener("click", () => {
     const val = document.getElementById("guessInput").value.toLowerCase().trim();
     const correctAnswers = ["milih kamu", "memilih kamu", "kamu", "tetap milih kamu"];
@@ -222,6 +217,7 @@ Oh iya, sering-sering live TikTok ya! Nanti kalau aku masuk pakai akun fake, jan
 
 Selamat, ini adalah ujung akhir dari kejutan kecil ini. Semoga kamu suka ya! (sama hadiahnyaa)`;
 
+            // Setelah selesai ngetik pesan panjang, munculkan tombol My Heart
             typeWriter(document.getElementById("finalTypedText"), pesanPanjang, 30, () => {
               document.getElementById("btnMyHeart").style.display = "inline-block";
             });
@@ -236,7 +232,7 @@ Selamat, ini adalah ujung akhir dari kejutan kecil ini. Semoga kamu suka ya! (sa
     }
   });
 
-  // LOGIKA TOMBOL MY HEART
+  // TOMBOL MY HEART (BARU MUNCUL SETELAH KERTAS PANJANG SELESAI)
   document.getElementById("btnMyHeart").addEventListener("click", () => {
     gsap.to("#finalDraggablePaper", { opacity: 0, duration: 0.5 });
     gsap.to("#btnMyHeart", { opacity: 0, duration: 0.5 });
@@ -244,21 +240,26 @@ Selamat, ini adalah ujung akhir dari kejutan kecil ini. Semoga kamu suka ya! (sa
     setTimeout(() => {
       document.getElementById("finalDraggablePaper").style.display = "none";
       document.getElementById("btnMyHeart").style.display = "none";
+      
+      // BUKA HALAMAN GUNUNG
       document.getElementById("pageGunung").style.display = "block";
       
+      // MATIKAN SEMUA LAGU LAMA
       const semuaAudio = document.querySelectorAll("audio");
       semuaAudio.forEach(audio => audio.pause());
 
+      // NYALAKAN LAGU GUNUNG (Pastikan file ada)
       const laguGunung = new Audio("./music/lagu-gunung.mp3"); 
       laguGunung.loop = true;
       laguGunung.volume = 0.6; 
       laguGunung.play().catch(()=>{});
 
+      // MULAI NULIS PAKAI PENSIL
       mulaiNulisPensil();
     }, 500);
   });
 
-  // LOGIKA TOMBOL LANJUT KE FASE 3
+  // TOMBOL LANJUT DARI GUNUNG KE HALAMAN AKHIR
   document.getElementById("btnLanjutFase3").addEventListener("click", () => {
     gsap.to("#pageGunung", { opacity: 0, duration: 1, onComplete: () => {
       document.getElementById("pageGunung").style.display = "none";
@@ -269,7 +270,7 @@ Selamat, ini adalah ujung akhir dari kejutan kecil ini. Semoga kamu suka ya! (sa
     }});
   });
 
-  // LOGIKA TOMBOL TERAKHIR KELUAR
+  // TOMBOL KELUAR WEB
   document.getElementById("btnAkhir").addEventListener("click", () => {
     Swal.fire({
       title: "Sampai Jumpa!",
