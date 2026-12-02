@@ -153,4 +153,16 @@ button:hover { background: #ff69b4; color: #000; }
   z-index: 10000; /* Pastikan ada di paling depan */
   pointer-events: auto; /* Bisa di-geser */
   position: relative;
+
+
+  /* Kursor Pensil */
+.pencil-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 20px;
+  background-color: #333;
+  animation: blink 0.8s infinite;
+  vertical-align: middle;
+  margin-left: 2px;
+}
 }
