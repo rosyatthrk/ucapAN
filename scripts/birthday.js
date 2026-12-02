@@ -12,7 +12,7 @@ function startMatrix() {
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-  const chars = "01♥❤LOVEKAMU0123456789".split("");
+  const chars = "01♥❤LOVEDIPAH090909".split("");
   const fontSize = 16; const columns = canvas.width / fontSize;
   const drops = Array.from({ length: columns }, () => Math.random() * -100);
   
